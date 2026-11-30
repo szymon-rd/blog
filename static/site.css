@@ -125,21 +125,19 @@ math[display='block'] {
   margin: 1rem 0;
 }
 
-/* Dark theme: chalk on slate. The blackboard is the classroom's dark mode:
-   a dark, slightly green-grey ground (never black), warm off-white chalk for
-   text (never pure white), and one coloured chalk, yellow, for emphasis --
-   the counterpart of the red rubric ink used for links in the light theme. */
+/* Dark theme: monochrome. Neutral greys, no accent colour; links are set
+   in the text colour and distinguished only by their underline. */
 @media (prefers-color-scheme: dark) {
   .latex-dark-auto {
-    --body-bg-color: #1e2422;
-    --body-color: #d9d5c9;
-    --link-visited: #e2c275;
-    --link-focus-outline: #e2c275;
-    --pre-bg-color: #272e2b;
-    --kbd-bg-color: #272e2b;
-    --kbd-border-color: #6f7873;
-    --table-border-color: #9aa19c;
-    --sidenote-target-border-color: #6f7873;
-    --footnotes-border-color: #6f7873;
+    --body-bg-color: #161616;
+    --body-color: #d2d2d2;
+    --link-visited: #d2d2d2;
+    --link-focus-outline: #d2d2d2;
+    --pre-bg-color: #202020;
+    --kbd-bg-color: #202020;
+    --kbd-border-color: #555;
+    --table-border-color: #999;
+    --sidenote-target-border-color: #555;
+    --footnotes-border-color: #555;
   }
 }
