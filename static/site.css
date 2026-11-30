@@ -1,5 +1,41 @@
 /* Small additions on top of latex.css. */
 
+/* Avoid the jump on load. latex.css sizes the column in `ch`, which changes
+   when the web font replaces the fallback; 40rem is the same 80ch measured in
+   Latin Modern. The fonts are redeclared with `font-display: block` (they are
+   preloaded) so text is not first drawn in Georgia and then re-flowed. */
+body {
+  max-width: 40rem;
+}
+@font-face {
+  font-family: 'Latin Modern';
+  font-style: normal;
+  font-weight: normal;
+  font-display: block;
+  src: url('./fonts/LM-regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Latin Modern';
+  font-style: italic;
+  font-weight: normal;
+  font-display: block;
+  src: url('./fonts/LM-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Latin Modern';
+  font-style: normal;
+  font-weight: bold;
+  font-display: block;
+  src: url('./fonts/LM-bold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Latin Modern';
+  font-style: italic;
+  font-weight: bold;
+  font-display: block;
+  src: url('./fonts/LM-bold-italic.woff2') format('woff2');
+}
+
 nav.home {
   font-size: 0.85rem;
 }
@@ -74,4 +110,36 @@ ul.posts time {
 .definition > p:first-child,
 .proof > p:first-child {
   display: inline;
+}
+
+/* Math is rendered to MathML at build time (no JavaScript, no reflow). */
+@font-face {
+  font-family: 'Latin Modern Math';
+  src: url('./fonts/latinmodern-math.woff2') format('woff2');
+  font-display: block;
+}
+math {
+  font-family: 'Latin Modern Math', math;
+}
+math[display='block'] {
+  margin: 1rem 0;
+}
+
+/* Dark theme: chalk on slate. The blackboard is the classroom's dark mode:
+   a dark, slightly green-grey ground (never black), warm off-white chalk for
+   text (never pure white), and one coloured chalk, yellow, for emphasis --
+   the counterpart of the red rubric ink used for links in the light theme. */
+@media (prefers-color-scheme: dark) {
+  .latex-dark-auto {
+    --body-bg-color: #1e2422;
+    --body-color: #d9d5c9;
+    --link-visited: #e2c275;
+    --link-focus-outline: #e2c275;
+    --pre-bg-color: #272e2b;
+    --kbd-bg-color: #272e2b;
+    --kbd-border-color: #6f7873;
+    --table-border-color: #9aa19c;
+    --sidenote-target-border-color: #6f7873;
+    --footnotes-border-color: #6f7873;
+  }
 }

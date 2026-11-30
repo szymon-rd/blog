@@ -53,8 +53,9 @@ The argument.
 | `templates/page.html`  | HTML template for posts and the index                           |
 | `templates/meta.txt`   | Tiny template used to read date/title for the index             |
 | `filters/sidenotes.lua`| Turns footnotes into LaTeX.css sidenotes                        |
+| `filters/math.lua`     | Marks pages with math so the math font is preloaded only there  |
 | `static/latex.css`     | LaTeX.css 1.14.0, unmodified (MIT), with Latin Modern fonts     |
-| `static/site.css`      | Small additions: section numbering, contents, post list         |
+| `static/site.css`      | Additions: no-jump font loading, numbering, contents, dark theme |
 
-Dark mode follows the reader's system setting. MathJax is loaded from jsDelivr
-only on pages that contain math.
+Math is converted to MathML at build time and set in Latin Modern Math; pages
+load no JavaScript. Dark mode follows the reader's system setting.
