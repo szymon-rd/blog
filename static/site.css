@@ -1,0 +1,77 @@
+/* Small additions on top of latex.css. */
+
+nav.home {
+  font-size: 0.85rem;
+}
+nav.home a {
+  text-decoration: none;
+}
+
+.subtitle {
+  margin-top: -1rem;
+  text-align: center;
+  font-style: italic;
+}
+
+/* Table of contents (Pandoc emits nested <ul>) */
+#TOC ul {
+  list-style: none;
+  padding-left: 1.5rem;
+  counter-reset: toc;
+}
+#TOC > ul {
+  padding-left: 0;
+}
+#TOC li {
+  counter-increment: toc;
+}
+.numbered #TOC li > a::before {
+  content: counters(toc, '.') '\2003';
+}
+
+/* Section numbers, LaTeX article style. Turn off with `numbersections: false`. */
+.numbered main {
+  counter-reset: h2;
+}
+.numbered main h2 {
+  counter-reset: h3;
+}
+.numbered main h3 {
+  counter-reset: h4;
+}
+.numbered main h2:not(.unnumbered)::before {
+  counter-increment: h2;
+  content: counter(h2) '\2003';
+}
+.numbered main h3:not(.unnumbered)::before {
+  counter-increment: h3;
+  content: counter(h2) '.' counter(h3) '\2003';
+}
+.numbered main h4:not(.unnumbered)::before {
+  counter-increment: h4;
+  content: counter(h2) '.' counter(h3) '.' counter(h4) '\2003';
+}
+
+/* Post list on the index page */
+ul.posts {
+  list-style: none;
+  padding-left: 0;
+}
+ul.posts li {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 0.4rem;
+}
+ul.posts time {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pandoc wraps div content in <p>; keep the first paragraph on the
+   same line as the "Theorem 1." / "Proof." label. */
+.theorem > p:first-child,
+.lemma > p:first-child,
+.definition > p:first-child,
+.proof > p:first-child {
+  display: inline;
+}
