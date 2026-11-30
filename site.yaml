@@ -1,0 +1,5 @@
+# Site-wide defaults. Any key can be overridden in a post's front matter.
+site-title: Blog
+lang: en
+toc: false
+numbersections: true
