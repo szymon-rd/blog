@@ -3,9 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>$if(index)$$site-title$$else$$pagetitle$ · $site-title$$endif$</title>
 $if(description)$
 <meta name="description" content="$description$">
+$endif$
+<link rel="preload" href="$root$static/fonts/LM-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="$root$static/fonts/LM-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="$root$static/fonts/LM-bold.woff2" as="font" type="font/woff2" crossorigin>
+$if(has-math)$
+<link rel="preload" href="$root$static/fonts/latinmodern-math.woff2" as="font" type="font/woff2" crossorigin>
 $endif$
 <link rel="stylesheet" href="$root$static/latex.css">
 <link rel="stylesheet" href="$root$static/site.css">
@@ -13,9 +20,6 @@ $if(highlighting-css)$
 <style>
 $highlighting-css$
 </style>
-$endif$
-$if(math)$
-$math$
 $endif$
 </head>
 <body class="latex-dark-auto$if(numbersections)$ numbered$endif$">

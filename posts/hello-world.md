@@ -13,8 +13,8 @@ Footnotes become sidenotes in the margin.[^1]
 
 ## Mathematics
 
-Inline math such as $e^{i\pi} + 1 = 0$ and display math both work through
-MathJax:
+Inline math such as $e^{i\pi} + 1 = 0$ and display math are converted to
+MathML when the site is built, so no JavaScript is needed to show them:
 
 $$
 \int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}.
